@@ -14,7 +14,7 @@ export default function AISecurity() {
   const c = fw.data?.coverage;
 
   return (
-    <div className="mx-auto max-w-6xl p-4 md:p-6">
+    <div className="mx-auto max-w-7xl p-4 md:p-6">
       <PageHeader
         title="AI security"
         subtitle="Threats to AI/LLM systems, mapped to the OWASP LLM Top 10 and MITRE ATLAS, plus your AI supply chain"
@@ -58,7 +58,7 @@ export default function AISecurity() {
                       <span className="font-mono text-xs font-semibold text-ink">{id}</span>
                       <span className="text-lg font-semibold tabular-nums">{n}</span>
                     </div>
-                    <div className="text-[11px] leading-snug text-ink-2">{name}</div>
+                    <div className="text-xs leading-snug text-ink-2">{name}</div>
                   </Link>
                 );
               })}
@@ -89,7 +89,7 @@ export default function AISecurity() {
                 <Link to={`/?item=${it.id}&days=${days}`} className="line-clamp-2 leading-snug hover:text-accent">
                   {it.title}
                 </Link>
-                <div className="text-[11px] text-muted">
+                <div className="text-xs text-muted">
                   {it.feedName} · {timeAgo(it.published)}
                 </div>
               </li>
@@ -225,7 +225,7 @@ function SupplyChain() {
       <button className="btn-ghost mt-2 py-1 text-xs" onClick={() => setRows([...rows, { ecosystem: "PyPI", name: "", version: "" }])}>
         <Plus className="size-3.5" /> Add package
       </button>
-      {exposure.data && <p className="mt-2 text-[11px] text-muted">Checked against OSV.dev {timeAgo(exposure.data.checkedAt)}.</p>}
+      {exposure.data && <p className="mt-2 text-xs text-muted">Checked against OSV.dev {timeAgo(exposure.data.checkedAt)}.</p>}
     </section>
   );
 }

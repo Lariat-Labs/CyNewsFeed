@@ -1,50 +1,67 @@
 @import "tailwindcss";
+@import "@fontsource/b612/latin-400.css";
+@import "@fontsource/b612/latin-700.css";
+@import "@fontsource/b612-mono/latin-400.css";
+@import "@fontsource/b612-mono/latin-700.css";
 
-/* Theme tokens. Dark is the default; light is selected via data-theme. */
+/* Visual idea: an air-traffic-control strip bay. Stories are flat strips in a
+   rack, each with a solid severity holder; the open one slides out. Surfaces
+   separate by tone, not outlines. "Selected" is always inverted ink; the accent
+   is kept for links and primary actions so severity owns the warm colours. */
 :root {
-  --bg: #0a0d14;
-  --panel: #111621;
-  --panel-2: #171d2a;
-  --hover: #1c2333;
-  --border: #232b3b;
-  --text: #e6e9ef;
-  --text-2: #aab2c0;
-  --muted: #6f7a8c;
-  --accent: #22d3ee;
-  --accent-ink: #04141a;
-  --danger: #f87171;
-  --ok: #34d399;
+  --bg: #182123;
+  --panel: #243033;
+  --panel-2: #2e3c40;
+  --hover: #344448;
+  --border: #405256;
+  --text: #f1f4ec;
+  --text-2: #c9d3cf;
+  --muted: #9fb0ae;
+  --accent: #b3c0ff;
+  --accent-ink: #131a3a;
+  --danger: #ff9c90;
+  --ok: #7fdcae;
 
   /* Severity: ordinal warm ramp (amber -> red); chroma rises with severity so
      adjacent steps stay distinguishable. Always shown with a text label. */
-  --sev-info: oklch(0.4 0.015 40);
-  --sev-low: oklch(0.52 0.06 55);
-  --sev-medium: oklch(0.66 0.12 65);
-  --sev-high: oklch(0.72 0.17 45);
-  --sev-critical: oklch(0.66 0.23 25);
+  --sev-info: oklch(0.45 0.015 200);
+  --sev-low: oklch(0.5 0.06 60);
+  --sev-medium: oklch(0.74 0.13 75);
+  --sev-high: oklch(0.73 0.17 45);
+  --sev-critical: oklch(0.67 0.22 25);
+  --sev-info-ink: #ffffff;
+  --sev-low-ink: #ffffff;
+  --sev-medium-ink: #161005;
+  --sev-high-ink: #160a03;
+  --sev-critical-ink: #160303;
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg: #f6f7f9;
-  --panel: #ffffff;
-  --panel-2: #f1f3f6;
-  --hover: #eceff4;
-  --border: #dfe3ea;
-  --text: #121620;
-  --text-2: #444c5c;
-  --muted: #778195;
-  --accent: #0891b2;
+  --bg: #d5dedb;
+  --panel: #fbfcf8;
+  --panel-2: #ecf0ec;
+  --hover: #e2e9e5;
+  --border: #bccac5;
+  --text: #16211f;
+  --text-2: #384744;
+  --muted: #51615d;
+  --accent: #2b45c9;
   --accent-ink: #ffffff;
-  --danger: #dc2626;
-  --ok: #059669;
+  --danger: #b3211a;
+  --ok: #0b6b45;
 
   /* On light surfaces, more severe = darker and more saturated. */
-  --sev-info: oklch(0.84 0.015 40);
-  --sev-low: oklch(0.76 0.07 60);
-  --sev-medium: oklch(0.7 0.13 65);
-  --sev-high: oklch(0.62 0.17 45);
-  --sev-critical: oklch(0.52 0.21 25);
+  --sev-info: oklch(0.83 0.015 180);
+  --sev-low: oklch(0.8 0.06 75);
+  --sev-medium: oklch(0.77 0.13 75);
+  --sev-high: oklch(0.67 0.18 45);
+  --sev-critical: oklch(0.5 0.2 25);
+  --sev-info-ink: #16211f;
+  --sev-low-ink: #16211f;
+  --sev-medium-ink: #161005;
+  --sev-high-ink: #160a03;
+  --sev-critical-ink: #ffffff;
   color-scheme: light;
 }
 
@@ -62,12 +79,22 @@
   --color-danger: var(--danger);
   --color-ok: var(--ok);
   --color-sev-info: var(--sev-info);
+  --color-sev-info-ink: var(--sev-info-ink);
   --color-sev-low: var(--sev-low);
+  --color-sev-low-ink: var(--sev-low-ink);
   --color-sev-medium: var(--sev-medium);
+  --color-sev-medium-ink: var(--sev-medium-ink);
   --color-sev-high: var(--sev-high);
+  --color-sev-high-ink: var(--sev-high-ink);
   --color-sev-critical: var(--sev-critical);
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --color-sev-critical-ink: var(--sev-critical-ink);
+  --font-sans: "B612", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "B612 Mono", ui-monospace, Menlo, monospace;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
 }
 
 html,
@@ -86,9 +113,32 @@ body {
   background: color-mix(in oklab, var(--accent) 35%, transparent);
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3 {
+  text-wrap: pretty;
+}
+
+/* A strip in the bay. The open one is "cocked": pushed out of the rack. */
+.strip {
+  transition: transform 160ms ease-out, background-color 120ms;
+}
+.strip[data-open="true"] {
+  transform: translateX(14px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    transition: none;
+  }
+}
+
 /* Shared form controls */
 @utility input {
-  @apply w-full rounded-md border border-line bg-panel-2 px-3 py-2 text-sm text-ink placeholder:text-muted outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20;
+  @apply w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink placeholder:text-muted outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
@@ -97,16 +147,16 @@ body {
   @apply btn bg-accent text-accent-ink hover:brightness-110;
 }
 @utility btn-ghost {
-  @apply btn border border-line bg-panel text-ink-2 hover:bg-hover hover:text-ink;
+  @apply btn border border-line bg-transparent text-ink-2 hover:bg-hover hover:text-ink;
 }
 @utility btn-danger {
   @apply btn border border-line bg-panel text-danger hover:bg-danger/10;
 }
 @utility card {
-  @apply rounded-xl border border-line bg-panel;
+  @apply rounded-md border border-transparent bg-panel;
 }
 @utility label {
-  @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted;
+  @apply mb-1 block text-xs text-muted;
 }
 
 .scroll-thin::-webkit-scrollbar {

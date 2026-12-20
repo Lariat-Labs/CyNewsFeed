@@ -92,7 +92,7 @@ export default function Rules() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-semibold">{r.name}</h3>
-                    <span className="rounded bg-panel-2 px-1.5 py-0.5 text-[11px] font-medium capitalize text-ink-2">{r.mode}</span>
+                    <span className="rounded bg-panel-2 px-1.5 py-0.5 text-xs font-medium capitalize text-ink-2">{r.mode}</span>
                     {r.mode !== "keyword" && <span className="text-xs text-muted">threshold {r.threshold}</span>}
                     {r.minSeverity && (
                       <span className="inline-flex items-center gap-1 text-xs text-muted">
@@ -227,7 +227,7 @@ function RuleEditor({ rule, onClose }: { rule: Rule; onClose: () => void }) {
                 Relevance threshold: <span className="tabular-nums text-ink">{r.threshold}</span>
               </label>
               <input id="rth" type="range" min={40} max={95} step={5} value={r.threshold} onChange={(e) => setR({ ...r, threshold: Number(e.target.value) })} className="w-full accent-[var(--accent)]" />
-              <div className="flex justify-between text-[11px] text-muted">
+              <div className="flex justify-between text-xs text-muted">
                 <span>broader</span>
                 <span>stricter</span>
               </div>

@@ -45,6 +45,15 @@ export const sevDot: Record<Severity, string> = {
   info: "bg-sev-info",
 };
 
+/** Solid severity fill with readable ink, for strip holders. */
+export const sevFill: Record<Severity, string> = {
+  critical: "bg-sev-critical text-sev-critical-ink",
+  high: "bg-sev-high text-sev-high-ink",
+  medium: "bg-sev-medium text-sev-medium-ink",
+  low: "bg-sev-low text-sev-low-ink",
+  info: "bg-sev-info text-sev-info-ink",
+};
+
 export const sevVar: Record<Severity, string> = {
   critical: "var(--sev-critical)",
   high: "var(--sev-high)",
@@ -68,6 +77,10 @@ export function tagGroups(t: Tags): { kind: string; label: string; values: strin
     })),
   ].filter((g) => g.values.length > 0);
 }
+
+const TOPIC_WORDS: Record<string, string> = { "ics-ot": "ICS / OT", "ai-security": "AI security", ddos: "DDoS" };
+/** Display form of a hyphenated topic label. */
+export const topicLabel = (s: string) => TOPIC_WORDS[s] ?? s.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 
 export function hostname(url: string): string {
   try {

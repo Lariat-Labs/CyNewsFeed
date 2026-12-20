@@ -183,7 +183,7 @@ function AskPopover({ state, onClose, onFilter }: { state: PopoverState; onClose
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-muted">{TYPE_LABEL[e.type] ?? e.type}</div>
+          <div className="text-xs font-medium text-muted">{TYPE_LABEL[e.type] ?? e.type}</div>
           <div className={cn("mt-0.5 break-words text-sm font-medium text-ink", isIOC && "font-mono text-[13px]")}>{shown}</div>
           {e.reason && <div className="mt-1 text-xs text-ink-2">{e.reason}</div>}
         </div>

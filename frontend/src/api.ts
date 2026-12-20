@@ -476,6 +476,9 @@ export interface NewsEvent {
   actors?: string[];
   malware?: string[];
   products?: string[];
+  topics?: string[];
+  regions?: string[];
+  sectors?: string[];
   items: EventItem[];
   score: number;
 }
@@ -488,6 +491,15 @@ export interface Trend {
   ratio: number;
   new: boolean;
   daily: number[];
+  top?: EventItem[];
+}
+
+export interface TrendReport {
+  recentDays: number;
+  baselineDays: number;
+  oldest: string;
+  rising: Trend[];
+  groups?: Record<string, Trend[]>;
 }
 
 export interface TechniqueCount {
@@ -554,8 +566,10 @@ export const intelApi = {
     req<{ indicators: Indicator[]; counts: Record<string, number>; total: number }>("GET", `/iocs${qs(p)}`),
   exportUrl: (p: { format: string; days?: number; type?: string; min_severity?: string; q?: string; items?: string; defang?: boolean }) => `/api/iocs/export${qs(p)}`,
   pushMISP: (p: { days?: number; minSeverity?: string; type?: string; itemIds?: string[] }) => req<{ eventId: string; attributes: number; url: string }>("POST", "/iocs/misp", p),
-  events: (days = 7) => req<{ days: number; events: NewsEvent[] }>("GET", `/events?days=${days}`),
-  trends: (days = 7) => req<{ recentDays: number; baselineDays: number; oldest: string; rising: Trend[] }>("GET", `/trends?days=${days}`),
+  events: (days = 7) => req<{ days: number; events: NewsEvent[]; singles: NewsEvent[] }>("GET", `/events?days=${days}`),
+  trends: (days = 7, explore = false) => req<TrendReport>("GET", `/trends?days=${days}${explore ? "&explore=true" : ""}`),
+  trendStories: (kind: string, name: string, days: number) =>
+    req<{ days: number; stories: EventItem[] }>("GET", `/trends/stories${qs({ kind, name, days })}`),
   frameworks: (days = 30) => req<FrameworkReport>("GET", `/frameworks?days=${days}`),
   inventory: () => req<{ packages: InventoryPackage[]; ecosystems: string[] }>("GET", "/ai/inventory"),
   saveInventory: (packages: InventoryPackage[]) => req<{ packages: InventoryPackage[] }>("PUT", "/ai/inventory", { packages }),

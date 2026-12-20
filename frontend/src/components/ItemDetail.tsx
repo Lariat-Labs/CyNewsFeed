@@ -102,7 +102,7 @@ export default function ItemDetail({ id, onClose }: { id: string; onClose: () =>
 
       <div className="scroll-thin flex-1 overflow-y-auto px-5 py-5">
         <a href={item.link} target="_blank" rel="noreferrer" className="group block">
-          <h2 className="text-lg font-semibold leading-snug group-hover:text-accent">{item.title}</h2>
+          <h2 className="text-xl font-bold leading-snug group-hover:text-accent">{item.title}</h2>
         </a>
         <div className="mt-1.5 flex flex-wrap gap-x-2 text-xs text-muted">
           <span>{fmtDateTime(item.published)}</span>
@@ -134,7 +134,7 @@ export default function ItemDetail({ id, onClose }: { id: string; onClose: () =>
           </div>
         )}
         {summarize.data && (
-          <p className="mt-2 text-[11px] text-muted">
+          <p className="mt-2 text-xs text-muted">
             Summarised for {fmtUSD(summarize.data.usage.costUsd)} ({summarize.data.usage.input.toLocaleString()} in / {summarize.data.usage.output.toLocaleString()} out tokens).
           </p>
         )}
@@ -214,7 +214,7 @@ export default function ItemDetail({ id, onClose }: { id: string; onClose: () =>
                     <EntityChip key={v} kind={g.kind} value={v} itemId={item.id} itemTitle={item.title} />
                   ))}
                   {!allTags && g.values.length > 16 && (
-                    <button className="text-[11px] text-muted hover:text-accent" onClick={() => setAllTags(true)}>
+                    <button className="text-xs text-muted hover:text-accent" onClick={() => setAllTags(true)}>
                       +{g.values.length - 16} more
                     </button>
                   )}
@@ -228,7 +228,7 @@ export default function ItemDetail({ id, onClose }: { id: string; onClose: () =>
 
         {source && (
           <section className="mt-6 border-t border-line pt-4">
-            <button className="flex items-center gap-1 text-xs font-medium uppercase tracking-wide text-muted hover:text-ink" onClick={() => setShowSource((s) => !s)}>
+            <button className="flex items-center gap-1 text-xs font-medium text-muted hover:text-ink" onClick={() => setShowSource((s) => !s)}>
               <ChevronDown className={cn("size-3.5 transition", showSource && "rotate-180")} />
               Source text
             </button>
@@ -237,11 +237,11 @@ export default function ItemDetail({ id, onClose }: { id: string; onClose: () =>
         )}
 
         {ents.length > 0 && (
-          <p className="mt-6 text-[11px] text-muted">
+          <p className="mt-6 text-xs text-muted">
             Tip: click any <span className="rounded-[3px] bg-amber-300/20 px-0.5 ring-1 ring-amber-400/40">highlighted detail</span>, CVE, actor or indicator to ask the agent about it.
           </p>
         )}
-        {item.aiModel && <p className="mt-2 text-[11px] text-muted">Summarised by {item.aiModel}. AI summaries can be wrong; check the source.</p>}
+        {item.aiModel && <p className="mt-2 text-xs text-muted">Summarised by {item.aiModel}. AI summaries can be wrong; check the source.</p>}
       </div>
     </div>
   );

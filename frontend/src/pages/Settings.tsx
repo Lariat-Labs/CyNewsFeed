@@ -217,9 +217,9 @@ function Snippet({ children }: { children: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="group relative mt-1">
-      <pre className="scroll-thin overflow-x-auto rounded-md border border-line bg-bg px-3 py-2 font-mono text-[11px] leading-relaxed text-ink-2">{children}</pre>
+      <pre className="scroll-thin overflow-x-auto rounded-md border border-line bg-bg px-3 py-2 font-mono text-xs leading-relaxed text-ink-2">{children}</pre>
       <button
-        className="absolute right-1.5 top-1.5 rounded bg-panel px-1.5 py-0.5 text-[10px] text-muted opacity-0 transition group-hover:opacity-100 hover:text-ink"
+        className="absolute right-1.5 top-1.5 rounded bg-panel px-1.5 py-0.5 text-[11px] text-muted opacity-0 transition group-hover:opacity-100 hover:text-ink"
         onClick={() => navigator.clipboard?.writeText(children).then(() => setCopied(true))}
       >
         {copied ? "copied" : "copy"}
@@ -230,7 +230,7 @@ function Snippet({ children }: { children: string }) {
 
 function Status({ on, label }: { on: boolean; label: string }) {
   return (
-    <span className={on ? "rounded bg-ok/15 px-1.5 py-0.5 text-[11px] font-medium text-ok" : "rounded bg-panel-2 px-1.5 py-0.5 text-[11px] text-muted"}>{label}</span>
+    <span className={on ? "rounded bg-ok/15 px-1.5 py-0.5 text-xs font-medium text-ok" : "rounded bg-panel-2 px-1.5 py-0.5 text-xs text-muted"}>{label}</span>
   );
 }
 

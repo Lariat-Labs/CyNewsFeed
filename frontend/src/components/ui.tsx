@@ -1,28 +1,38 @@
 import { useEffect, type ReactNode } from "react";
 import { Loader2, X } from "lucide-react";
 import type { Severity } from "../api";
-import { cn, sevDot } from "../util";
+import { cn, sevDot, sevFill } from "../util";
+
+/** The solid block at the head of a strip: how urgent, how old. */
+export function StripHolder({ severity, when, title }: { severity: Severity; when: string; title?: string }) {
+  return (
+    <div className={cn("flex w-[76px] shrink-0 flex-col gap-0.5 px-2 py-3 text-xs leading-tight", sevFill[severity])} title={title}>
+      <span className="font-bold capitalize">{severity}</span>
+      <span>{when}</span>
+    </div>
+  );
+}
 
 export function SeverityBadge({ severity, compact }: { severity: Severity; compact?: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-line bg-panel-2 font-medium capitalize text-ink-2",
-        compact ? "px-1.5 py-0 text-[11px]" : "px-2 py-0.5 text-xs",
+        "inline-flex items-center gap-1.5 align-middle capitalize text-ink-2",
+        compact ? "text-xs" : "text-sm",
       )}
       title={`Severity: ${severity}`}
     >
-      <span className={cn("size-2 rounded-full", sevDot[severity])} />
+      <span className={cn("h-3 w-1.5", sevDot[severity])} />
       {severity}
     </span>
   );
 }
 
 const chipTone: Record<string, string> = {
-  cve: "text-accent border-accent/30 font-mono",
-  actor: "text-ink border-line",
-  malware: "text-ink border-line",
-  default: "text-ink-2 border-line",
+  cve: "text-accent font-mono",
+  actor: "text-ink",
+  malware: "text-ink",
+  default: "text-ink-2",
 };
 
 export function Chip({
@@ -39,7 +49,7 @@ export function Chip({
   title?: string;
 }) {
   const cls = cn(
-    "inline-flex max-w-full items-center truncate rounded-md border bg-panel-2 px-1.5 py-0.5 text-[11px] leading-4",
+    "inline-flex max-w-full items-center truncate rounded-sm border border-transparent bg-panel-2 px-1.5 py-0.5 text-xs leading-4",
     chipTone[kind] ?? chipTone.default,
     onClick && "cursor-pointer hover:border-accent hover:text-accent",
     active && "border-accent text-accent",
@@ -88,9 +98,9 @@ export function ErrorBox({ error }: { error: unknown }) {
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-2xl font-bold leading-tight">{title}</h1>
         {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -107,11 +117,11 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-line transition",
+        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-sm border border-line transition",
         checked ? "bg-accent" : "bg-panel-2",
       )}
     >
-      <span className={cn("inline-block size-3.5 rounded-full bg-white shadow transition", checked ? "translate-x-4.5" : "translate-x-0.5")} />
+      <span className={cn("inline-block size-3.5 rounded-[1px] transition", checked ? "translate-x-4.5 bg-accent-ink" : "translate-x-0.5 bg-muted")} />
     </button>
   );
 }
@@ -137,7 +147,7 @@ export function Modal({
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-4 pt-[6vh] backdrop-blur-sm" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-4 pt-[6vh]" onMouseDown={onClose}>
       <div
         className={cn("card w-full shadow-2xl", wide ? "max-w-4xl" : "max-w-xl")}
         onMouseDown={(e) => e.stopPropagation()}
@@ -160,8 +170,8 @@ export function Modal({
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
     <div className="card px-4 py-3">
-      <div className="text-xs font-medium uppercase tracking-wide text-muted">{label}</div>
-      <div className="mt-1 text-2xl font-semibold tabular-nums">{value}</div>
+      <div className="text-xs font-medium text-muted">{label}</div>
+      <div className="mt-1 text-3xl font-bold tabular-nums">{value}</div>
       {hint && <div className="mt-0.5 text-xs text-muted">{hint}</div>}
     </div>
   );
@@ -177,15 +187,15 @@ export function Segmented<T extends string | number>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="inline-flex rounded-md border border-line bg-panel p-0.5">
+    <div className="inline-flex rounded-md bg-panel p-0.5">
       {options.map((o) => (
         <button
           key={String(o.value)}
           type="button"
           onClick={() => onChange(o.value)}
           className={cn(
-            "rounded px-2.5 py-1 text-xs font-medium transition",
-            o.value === value ? "bg-panel-2 text-ink shadow-sm" : "text-muted hover:text-ink",
+            "rounded-sm px-2.5 py-1 text-xs transition",
+            o.value === value ? "bg-ink text-bg" : "text-ink-2 hover:bg-hover hover:text-ink",
           )}
         >
           {o.label}

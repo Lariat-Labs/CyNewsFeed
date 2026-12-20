@@ -29,7 +29,7 @@ export default function IOCs() {
   const list = iocs.data?.indicators ?? [];
 
   return (
-    <div className="mx-auto max-w-6xl p-4 md:p-6">
+    <div className="mx-auto max-w-7xl p-4 md:p-6">
       <PageHeader
         title="Indicators of compromise"
         subtitle="Every IOC extracted from your stories, deduplicated, with first and last seen. Export it, or share it over TAXII."
@@ -133,7 +133,7 @@ function Row({ i, onAsk }: { i: Indicator; onAsk: () => void }) {
   return (
     <tr className="border-b border-line align-top last:border-0">
       <td className="max-w-[340px] px-4 py-2.5">
-        <div className="text-[10px] uppercase tracking-wide text-muted">{i.type}</div>
+        <div className="text-[11px] uppercase tracking-wide text-muted">{i.type}</div>
         <div className="break-all font-mono text-[13px] text-ink">{i.defanged}</div>
       </td>
       <td className="px-2 py-2.5">

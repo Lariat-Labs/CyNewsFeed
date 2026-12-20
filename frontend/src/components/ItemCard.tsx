@@ -1,7 +1,7 @@
 import { BellRing, Mic, Sparkles, Star } from "lucide-react";
 import type { Item } from "../api";
-import { cn, sevDot, timeAgo } from "../util";
-import { Chip } from "./ui";
+import { cn, timeAgo } from "../util";
+import { Chip, StripHolder } from "./ui";
 
 export default function ItemCard({
   item,
@@ -30,34 +30,25 @@ export default function ItemCard({
     <article
       data-item-id={item.id}
       onClick={onSelect}
-      className={cn(
-        "group cursor-pointer border-b border-line px-4 py-3 transition",
-        selected ? "bg-panel-2 shadow-[inset_3px_0_0_var(--accent)]" : "hover:bg-hover/60",
-      )}
+      data-open={selected}
+      className={cn("strip group flex cursor-pointer overflow-hidden rounded-md", selected ? "bg-panel-2 outline-2 -outline-offset-2 outline-accent" : "bg-panel hover:bg-hover")}
     >
-      <div className="flex items-start gap-3">
-        <span className={cn("mt-1.5 size-2.5 shrink-0 rounded-full", sevDot[item.severity])} title={`Severity: ${item.severity}`} />
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5 text-[11px] text-muted">
+      <StripHolder severity={item.severity} when={timeAgo(item.published)} title={new Date(item.published).toLocaleString()} />
+        <div className="min-w-0 flex-1 px-4 py-3">
+          <div className="flex items-center gap-1.5 text-xs text-muted">
             {item.category === "podcast" && <Mic className="size-3" />}
-            <span className="truncate font-medium text-ink-2">{item.feedName}</span>
-            <span>·</span>
-            <time dateTime={item.published} title={new Date(item.published).toLocaleString()}>
-              {timeAgo(item.published)}
-            </time>
-            <span>·</span>
-            <span className="capitalize">{item.severity}</span>
+            <span className="truncate">{item.feedName}</span>
             {item.aiStatus === "done" && <Sparkles className="size-3 text-accent" aria-label="AI summarised" />}
             {item.starred && <Star className="ml-auto size-3 fill-current text-accent" />}
           </div>
-          <h3 className={cn("mt-0.5 text-[15px] font-medium leading-snug", item.read ? "text-ink-2" : "text-ink")}>{item.title}</h3>
+          <h3 className={cn("mt-0.5 text-[15px] leading-snug", item.read ? "text-ink-2" : "font-bold text-ink")}>{item.title}</h3>
           {summary && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-2">{summary}</p>}
           {(item.ruleHits?.length || chips.length > 0) && (
             <div className="mt-2 flex flex-wrap items-center gap-1">
               {item.ruleHits?.map((h) => (
                 <span
                   key={h.ruleId}
-                  className="inline-flex items-center gap-1 rounded-md bg-accent/15 px-1.5 py-0.5 text-[11px] font-medium text-accent"
+                  className="inline-flex items-center gap-1 rounded-sm bg-accent/15 px-1.5 py-0.5 text-xs font-medium text-accent"
                   title={h.reason}
                 >
                   <BellRing className="size-3" />
@@ -72,7 +63,6 @@ export default function ItemCard({
             </div>
           )}
         </div>
-      </div>
     </article>
   );
 }

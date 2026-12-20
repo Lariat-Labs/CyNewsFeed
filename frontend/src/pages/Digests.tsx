@@ -12,7 +12,7 @@ export default function Digests() {
   const navigate = useNavigate();
   const weekly = pathname.startsWith("/digests/weekly");
   return (
-    <div className="mx-auto max-w-6xl p-4 md:p-6">
+    <div className="mx-auto max-w-7xl p-4 md:p-6">
       <PageHeader
         title="Digests & briefs"
         subtitle={weekly ? "Weekly executive briefs" : "An AI-written briefing of the past 24 hours, also posted to Slack"}
@@ -82,7 +82,7 @@ function DailyDigests() {
                 to={`/digests/${x.date}`}
                 className={cn(
                   "shrink-0 rounded-md px-3 py-2 text-sm",
-                  x.date === current ? "bg-panel-2 font-medium text-ink" : "text-ink-2 hover:bg-hover",
+                  x.date === current ? "bg-ink text-bg" : "text-ink-2 hover:bg-hover",
                 )}
               >
                 {new Date(x.date + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}
@@ -94,12 +94,12 @@ function DailyDigests() {
               <Spinner />
             ) : (
               <>
-                <div className="text-xs font-medium uppercase tracking-wide text-accent">Daily brief · {d.date}</div>
-                <h2 className="mt-1 text-2xl font-semibold leading-tight tracking-tight">{d.headline}</h2>
+                <div className="text-xs font-medium text-accent">Daily brief · {d.date}</div>
+                <h2 className="mt-1 text-3xl font-bold leading-tight">{d.headline}</h2>
                 <p className="mt-3 leading-relaxed text-ink-2">{d.overview}</p>
                 {d.sections.map((s) => (
                   <section key={s.title} className="mt-7">
-                    <h3 className="mb-2 border-b border-line pb-1.5 text-sm font-semibold uppercase tracking-wide text-ink-2">{s.title}</h3>
+                    <h3 className="mb-2 border-b border-line pb-1.5 text-sm font-semibold text-ink-2">{s.title}</h3>
                     <ul className="space-y-2.5">
                       {s.items.map((e) => (
                         <li key={e.itemId} className="flex gap-2.5 text-[15px] leading-relaxed">

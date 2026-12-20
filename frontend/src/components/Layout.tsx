@@ -80,112 +80,100 @@ export default function Layout() {
     onSuccess: () => setTimeout(() => qc.invalidateQueries({ queryKey: ["runs"] }), 500),
   });
 
-  const sidebar = (
-    <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2.5 px-4 py-4">
-        <img src="/favicon.svg" alt="" className="size-7" />
-        <div>
-          <div className="text-[15px] font-semibold leading-tight">CyNewsFeed</div>
-          <div className="text-[11px] text-muted">
-            Security intel, summarised
-            {cfg.data?.version && (
-              <a
-                href={cfg.data.version.startsWith("v") ? `https://github.com/Lariat-Labs/CyNewsFeed/releases/tag/${cfg.data.version}` : "https://github.com/Lariat-Labs/CyNewsFeed"}
-                target="_blank"
-                rel="noreferrer"
-                className="ml-1.5 font-mono text-[10px] hover:text-accent"
-                title="Release notes"
-              >
-                {cfg.data.version}
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-      <nav className="scroll-thin flex-1 space-y-3 overflow-y-auto px-2">
-        {navGroups.map((g) => (
-          <div key={g.label} className="space-y-0.5">
-            <div className="px-3 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">{g.label}</div>
-        {g.items.map(({ to, label, icon: Icon, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            onClick={() => setOpen(false)}
-            className={({ isActive }) =>
-              cn(
-                "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition",
-                isActive ? "bg-panel-2 font-medium text-ink" : "text-ink-2 hover:bg-hover hover:text-ink",
-              )
-            }
-          >
-            <Icon className="size-4" />
-            {label}
-          </NavLink>
-        ))}
-          </div>
-        ))}
-      </nav>
-      <div className="space-y-3 border-t border-line p-4 text-xs text-muted">
-        <button className="btn-ghost w-full" disabled={running || runNow.isPending} onClick={() => runNow.mutate()}>
-          <RefreshCw className={cn("size-3.5", running && "animate-spin")} />
-          {running ? "Refreshing…" : "Refresh now"}
-        </button>
-        <div className="space-y-1">
-          <div>Last run: {lastAgg ? timeAgo(lastAgg.finished ?? lastAgg.started) : "never"}</div>
-          {cfg.data && (
-            <div title={`Model: ${cfg.data.aiModel}`}>
-              AI: {cfg.data.aiProvider === "none" ? "off" : `${cfg.data.aiProvider} · ${cfg.data.aiModel}`}
-            </div>
-          )}
-          {cfg.data && <div>Slack: {cfg.data.slack ? "connected" : "not configured"}</div>}
-          {usage.data && (
-            <NavLink to="/settings" className="block hover:text-accent" title="AI spend (estimated)">
-              AI spend: {fmtUSD(usage.data.today.costUsd)} today · {fmtUSD(usage.data.total.costUsd)} / 30d
-            </NavLink>
-          )}
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="truncate" title={me.data?.name}>
-            {me.data?.name ?? ""}
-          </span>
-          <button
-            className="rounded p-1.5 hover:bg-hover hover:text-ink"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            aria-label="Toggle theme"
-          >
-            {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </button>
-        </div>
-      </div>
-    </div>
+  const link = ({ isActive }: { isActive: boolean }) =>
+    cn(
+      "flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-sm px-3 py-2 text-sm transition lg:px-2.5 lg:py-1.5 lg:text-[13px]",
+      isActive ? "bg-ink text-bg" : "text-ink-2 hover:bg-hover hover:text-ink",
+    );
+
+  const status = (
+    <>
+      <span>Last run {lastAgg ? timeAgo(lastAgg.finished ?? lastAgg.started) : "never"}</span>
+      {cfg.data && (
+        <span title={`Model: ${cfg.data.aiModel}`}>AI {cfg.data.aiProvider === "none" ? "off" : cfg.data.aiModel}</span>
+      )}
+      {cfg.data && <span>Slack {cfg.data.slack ? "connected" : "not configured"}</span>}
+      {usage.data && (
+        <NavLink to="/settings" className="hover:text-accent" title="AI spend (estimated)" onClick={() => setOpen(false)}>
+          AI spend {fmtUSD(usage.data.today.costUsd)} today, {fmtUSD(usage.data.total.costUsd)} in 30d
+        </NavLink>
+      )}
+      {cfg.data?.version && (
+        <a
+          href={cfg.data.version.startsWith("v") ? `https://github.com/Lariat-Labs/CyNewsFeed/releases/tag/${cfg.data.version}` : "https://github.com/Lariat-Labs/CyNewsFeed"}
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-accent"
+          title="Release notes"
+        >
+          {cfg.data.version}
+        </a>
+      )}
+      <span className="max-w-40 truncate" title={me.data?.name}>
+        {me.data?.name ?? ""}
+      </span>
+    </>
   );
 
   return (
-    <div className="flex h-full">
-      <aside className="hidden w-60 shrink-0 border-r border-line bg-panel md:block">{sidebar}</aside>
+    <div className="flex h-full flex-col">
+      <header className="shrink-0 border-b border-line">
+        <div className="flex items-center gap-3 px-4 py-2.5">
+          <button onClick={() => setOpen(true)} aria-label="Open menu" className="p-1 text-ink-2 lg:hidden">
+            <Menu className="size-5" />
+          </button>
+          <NavLink to="/" className="flex items-center gap-2.5">
+            <img src="/favicon.svg" alt="" className="size-7" />
+            <span className="text-lg font-bold leading-none">CyNewsFeed</span>
+          </NavLink>
+          <div className="ml-auto hidden items-center gap-5 text-xs text-muted lg:flex">{status}</div>
+          <button className="btn-ghost ml-auto lg:ml-2" disabled={running || runNow.isPending} onClick={() => runNow.mutate()}>
+            <RefreshCw className={cn("size-3.5", running && "animate-spin")} />
+            {running ? "Refreshing…" : "Refresh now"}
+          </button>
+          <button className="rounded p-1.5 text-ink-2 hover:bg-hover hover:text-ink" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle theme">
+            {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          </button>
+        </div>
+        <nav className="scroll-thin hidden items-center overflow-x-auto px-3 pb-2 lg:flex" aria-label="Main">
+          {navGroups.map((g, i) => (
+            <div key={g.label} role="group" aria-label={g.label} className={cn("flex items-center gap-0.5", i > 0 && "ml-2 border-l border-line pl-2")}>
+              {g.items.map(({ to, label, end }) => (
+                <NavLink key={to} to={to} end={end} className={link}>
+                  {label}
+                </NavLink>
+              ))}
+            </div>
+          ))}
+        </nav>
+      </header>
       {open && (
-        <div className="fixed inset-0 z-40 md:hidden" onClick={() => setOpen(false)}>
-          <div className="absolute inset-0 bg-black/50" />
-          <aside className="absolute inset-y-0 left-0 w-64 border-r border-line bg-panel" onClick={(e) => e.stopPropagation()}>
-            <button className="absolute right-2 top-3 p-1.5 text-muted" onClick={() => setOpen(false)} aria-label="Close menu">
-              <X className="size-4" />
+        <div className="fixed inset-0 z-40 lg:hidden" onClick={() => setOpen(false)}>
+          <div className="absolute inset-0 bg-black/60" />
+          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col overflow-y-auto bg-panel p-3" onClick={(e) => e.stopPropagation()}>
+            <button className="self-end p-1.5 text-ink-2" onClick={() => setOpen(false)} aria-label="Close menu">
+              <X className="size-5" />
             </button>
-            {sidebar}
+            <nav className="flex-1 space-y-4" aria-label="Main">
+              {navGroups.map((g) => (
+                <div key={g.label}>
+                  <div className="px-3 pb-1 text-xs text-muted">{g.label}</div>
+                  {g.items.map(({ to, label, icon: Icon, end }) => (
+                    <NavLink key={to} to={to} end={end} onClick={() => setOpen(false)} className={link}>
+                      <Icon className="size-4" />
+                      {label}
+                    </NavLink>
+                  ))}
+                </div>
+              ))}
+            </nav>
+            <div className="mt-4 flex flex-col gap-1 border-t border-line p-3 text-xs text-muted">{status}</div>
           </aside>
         </div>
       )}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-line bg-panel px-4 py-2.5 md:hidden">
-          <button onClick={() => setOpen(true)} aria-label="Open menu" className="p-1 text-ink-2">
-            <Menu className="size-5" />
-          </button>
-          <span className="font-semibold">CyNewsFeed</span>
-        </header>
-        <main className="scroll-thin min-w-0 flex-1 overflow-y-auto">
-          <Outlet />
-        </main>
-      </div>
+      <main className="scroll-thin min-h-0 min-w-0 flex-1 overflow-y-auto">
+        <Outlet />
+      </main>
     </div>
   );
 }

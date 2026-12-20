@@ -63,7 +63,7 @@ export default function WeeklyBriefs() {
               <Link
                 key={x.id}
                 to={`/digests/weekly/${x.id}`}
-                className={cn("shrink-0 rounded-md px-3 py-2 text-sm", x.id === current ? "bg-panel-2 font-medium text-ink" : "text-ink-2 hover:bg-hover")}
+                className={cn("shrink-0 rounded-md px-3 py-2 text-sm", x.id === current ? "bg-ink text-bg" : "text-ink-2 hover:bg-hover")}
               >
                 {x.id}
               </Link>
@@ -74,15 +74,15 @@ export default function WeeklyBriefs() {
               <Spinner />
             ) : (
               <>
-                <div className="text-xs font-medium uppercase tracking-wide text-accent">
+                <div className="text-xs font-medium text-accent">
                   Weekly security brief · {new Date(r.periodStart).toLocaleDateString(undefined, { day: "numeric", month: "short" })} –{" "}
                   {new Date(r.periodEnd).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
                 </div>
-                <h2 className="mt-1 text-2xl font-semibold leading-tight tracking-tight">{r.title}</h2>
-                <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-ink-2">Executive summary</h3>
+                <h2 className="mt-1 text-3xl font-bold leading-tight">{r.title}</h2>
+                <h3 className="mt-6 text-sm font-semibold text-ink-2">Executive summary</h3>
                 <p className="mt-2 leading-relaxed text-ink">{r.executiveSummary}</p>
 
-                <h3 className="mt-7 text-sm font-semibold uppercase tracking-wide text-ink-2">Key risks</h3>
+                <h3 className="mt-7 text-sm font-semibold text-ink-2">Key risks</h3>
                 <div className="mt-2 space-y-3">
                   {r.keyRisks.map((k, i) => (
                     <div key={i} className="rounded-lg border border-line p-3">
@@ -97,7 +97,7 @@ export default function WeeklyBriefs() {
                   ))}
                 </div>
 
-                <h3 className="mt-7 text-sm font-semibold uppercase tracking-wide text-ink-2">Top events</h3>
+                <h3 className="mt-7 text-sm font-semibold text-ink-2">Top events</h3>
                 <ul className="mt-2 space-y-2">
                   {r.topEvents.map((e, i) => (
                     <li key={i} className="text-sm">
@@ -111,20 +111,20 @@ export default function WeeklyBriefs() {
                   ))}
                 </ul>
 
-                <h3 className="mt-7 text-sm font-semibold uppercase tracking-wide text-ink-2">This week in numbers</h3>
+                <h3 className="mt-7 text-sm font-semibold text-ink-2">This week in numbers</h3>
                 {r.metricsNote && <p className="mt-2 text-sm text-ink-2">{r.metricsNote}</p>}
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {["stories", "severity_critical", "severity_high", "alerts", "rule_matches", "kev_added", "category_advisory", "category_ai-security"]
                     .filter((k) => r.metrics[k] !== undefined)
                     .map((k) => (
                       <div key={k} className="rounded-lg border border-line px-3 py-2">
-                        <div className="text-[11px] capitalize text-muted">{k.replace("severity_", "").replace("category_", "").replace(/_/g, " ")}</div>
+                        <div className="text-xs capitalize text-muted">{k.replace("severity_", "").replace("category_", "").replace(/_/g, " ")}</div>
                         <div className="text-lg font-semibold tabular-nums">{r.metrics[k]}</div>
                       </div>
                     ))}
                 </div>
 
-                <h3 className="mt-7 text-sm font-semibold uppercase tracking-wide text-ink-2">Recommendations for next week</h3>
+                <h3 className="mt-7 text-sm font-semibold text-ink-2">Recommendations for next week</h3>
                 <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-ink">
                   {r.recommendations.map((x, i) => (
                     <li key={i}>{x}</li>

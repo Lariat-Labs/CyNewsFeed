@@ -141,7 +141,7 @@ export default function ChatPage() {
             <div key={c.id} className={cn("group flex items-center rounded-md", c.id === id ? "bg-panel-2" : "hover:bg-hover")}>
               <Link to={`/chat/${c.id}`} className="min-w-0 flex-1 px-3 py-2">
                 <div className={cn("truncate text-sm", c.id === id ? "font-medium text-ink" : "text-ink-2")}>{c.title}</div>
-                <div className="text-[11px] text-muted">
+                <div className="text-xs text-muted">
                   {timeAgo(c.updatedAt)} · {Math.ceil(c.messages / 2)} question{c.messages > 2 ? "s" : ""}
                 </div>
               </Link>
@@ -213,7 +213,7 @@ function UserBubble({ m }: { m: ChatMessage }) {
   return (
     <div className="flex flex-col items-end gap-1">
       {m.context?.entityValue && (
-        <div className="text-[11px] text-muted">
+        <div className="text-xs text-muted">
           from highlight · <span className="font-mono">{defang(m.context.entityType ?? "", m.context.entityValue)}</span>
           {m.context.itemId && (
             <>
@@ -294,7 +294,7 @@ function AssistantMessage({ text, steps, streaming, error, model }: { text: stri
                       <Link
                         to={href}
                         title={titles[sid] ?? "Open story"}
-                        className="mx-0.5 inline-flex h-4 min-w-4 -translate-y-0.5 items-center justify-center rounded bg-accent/15 px-1 align-middle text-[10px] font-semibold text-accent no-underline hover:bg-accent hover:text-accent-ink"
+                        className="mx-0.5 inline-flex h-4 min-w-4 -translate-y-0.5 items-center justify-center rounded bg-accent/15 px-1 align-middle text-[11px] font-semibold text-accent no-underline hover:bg-accent hover:text-accent-ink"
                       >
                         {children}
                       </Link>
@@ -324,7 +324,7 @@ function AssistantMessage({ text, steps, streaming, error, model }: { text: stri
         )}
         {!streaming && order.length > 0 && (
           <div className="mt-3 border-t border-line pt-2">
-            <div className="mb-1 text-[11px] font-medium uppercase tracking-wide text-muted">Sources</div>
+            <div className="mb-1 text-xs font-medium text-muted">Sources</div>
             <ol className="space-y-0.5 text-xs">
               {order.map((sid, i) => (
                 <li key={sid} className="flex gap-1.5">
@@ -337,7 +337,7 @@ function AssistantMessage({ text, steps, streaming, error, model }: { text: stri
             </ol>
           </div>
         )}
-        {!streaming && model && <div className="mt-1 text-[11px] text-muted">{model}</div>}
+        {!streaming && model && <div className="mt-1 text-xs text-muted">{model}</div>}
       </div>
     </div>
   );
@@ -379,7 +379,7 @@ function Steps({ steps, live }: { steps: ToolStep[]; live?: boolean }) {
                 <span className="font-medium text-ink-2">{TOOL_LABEL[s.name] ?? s.name}</span>
                 <span className={cn("min-w-0 flex-1 truncate", s.isError ? "text-danger" : "text-muted")}>{s.summary ?? s.input}</span>
               </div>
-              {open && <code className="ml-3.5 mt-0.5 block truncate font-mono text-[10px] text-muted">{s.input}</code>}
+              {open && <code className="ml-3.5 mt-0.5 block truncate font-mono text-[11px] text-muted">{s.input}</code>}
             </li>
           ))}
         </ul>
@@ -424,7 +424,7 @@ function Composer({ onSubmit, disabled, model }: { onSubmit: (t: string) => void
             {disabled ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
           </button>
         </div>
-        <div className="mt-1 text-center text-[11px] text-muted">
+        <div className="mt-1 text-center text-xs text-muted">
           Read-only agent{model ? ` · ${model}` : ""} · answers can be wrong; check the cited sources · Enter to send, Shift+Enter for a new line
         </div>
       </div>

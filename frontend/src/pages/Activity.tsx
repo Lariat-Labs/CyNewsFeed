@@ -9,7 +9,7 @@ import { cn, fmtDateTime, fmtDuration, fmtNum, fmtUSD, timeAgo } from "../util";
 export default function Activity() {
   const [tab, setTab] = useState<"alerts" | "runs">("alerts");
   return (
-    <div className="mx-auto max-w-6xl p-4 md:p-6">
+    <div className="mx-auto max-w-7xl p-4 md:p-6">
       <PageHeader
         title="Activity"
         subtitle="Alerts sent and aggregation history"
@@ -82,7 +82,7 @@ function Runs() {
   const [open, setOpen] = useState<string | null>(null);
   if (runs.isLoading) return <Spinner />;
   if (runs.error) return <ErrorBox error={runs.error} />;
-  if (!runs.data?.runs.length) return <div className="card p-6 text-sm text-muted">No runs yet. Use “Refresh now” in the sidebar.</div>;
+  if (!runs.data?.runs.length) return <div className="card p-6 text-sm text-muted">No runs yet. Use “Refresh now” at the top.</div>;
   return (
     <div className="card overflow-x-auto">
       <table className="w-full min-w-[760px] text-sm">

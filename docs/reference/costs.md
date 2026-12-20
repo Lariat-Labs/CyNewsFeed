@@ -21,7 +21,7 @@ enable automation.
 
 - **Settings → AI usage** shows estimated spend today and over 30 days, by kind (scheduled summaries, on-demand
   summaries, detections, digests, briefs, chats), with a log of recent calls.
-- The sidebar shows today's and 30-day spend. Each agent answer and each run on **Activity** shows its cost.
+- The top bar shows today's and 30-day spend. Each agent answer and each run on **Activity** shows its cost.
 - Estimates use list prices and account for prompt-cache reads and writes. Your provider bill is authoritative.
 
 ## Levers

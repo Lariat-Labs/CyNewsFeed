@@ -34,7 +34,7 @@ export function FrameworkTags({ item }: { item: Item }) {
                 title={v.title ? `${v.title}: click to ask the agent` : "Ask the agent"}
                 onClick={(e) => open({ type: g.kind, value: v.text.trim() }, e.currentTarget.getBoundingClientRect(), { itemId: item.id, itemTitle: item.title })}
                 className={cn(
-                  "rounded-md border px-1.5 py-0.5 text-[11px] leading-4 transition hover:border-accent hover:text-accent",
+                  "rounded-md border px-1.5 py-0.5 text-xs leading-4 transition hover:border-accent hover:text-accent",
                   g.kind === "attack" ? "border-sev-critical/40 text-ink" : g.kind === "atlas" ? "border-accent/40 text-ink" : "border-amber-400/40 text-ink",
                 )}
               >
@@ -99,13 +99,13 @@ export function DetectionsPanel({ item }: { item: Item }) {
         </button>
       </div>
       {gen.error && <p className="mt-2 text-xs text-danger">{gen.error.message}</p>}
-      {gen.data && <p className="mt-1 text-[11px] text-muted">Generated for {fmtUSD(gen.data.usage.costUsd)} with {gen.data.usage.model}.</p>}
+      {gen.data && <p className="mt-1 text-xs text-muted">Generated for {fmtUSD(gen.data.usage.costUsd)} with {gen.data.usage.model}.</p>}
       <div className="mt-3 space-y-3">
         {existing.map((d, i) => (
           <DetectionCard key={i} d={d} />
         ))}
       </div>
-      {existing.length > 0 && <p className="mt-2 text-[11px] text-muted">AI-generated: review, test against your data and tune before deploying.</p>}
+      {existing.length > 0 && <p className="mt-2 text-xs text-muted">AI-generated: review, test against your data and tune before deploying.</p>}
     </section>
   );
 }
@@ -115,20 +115,20 @@ function DetectionCard({ d }: { d: Detection }) {
   return (
     <div className="overflow-hidden rounded-lg border border-line">
       <div className="flex items-center gap-2 border-b border-line bg-panel-2 px-3 py-1.5">
-        <span className="rounded bg-panel px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-accent">{d.format}</span>
+        <span className="rounded bg-panel px-1.5 py-0.5 font-mono text-[11px] font-semibold uppercase text-accent">{d.format}</span>
         <span className="min-w-0 flex-1 truncate text-xs font-medium text-ink" title={d.description}>
           {d.title}
         </span>
         {d.valid ? (
-          <span className="inline-flex items-center gap-0.5 text-[10px] text-ok" title="Passed structural validation">
+          <span className="inline-flex items-center gap-0.5 text-[11px] text-ok" title="Passed structural validation">
             <Check className="size-3" /> valid
           </span>
         ) : (
-          <span className="inline-flex items-center gap-0.5 text-[10px] text-danger" title={d.issue}>
+          <span className="inline-flex items-center gap-0.5 text-[11px] text-danger" title={d.issue}>
             <TriangleAlert className="size-3" /> {d.issue}
           </span>
         )}
-        {d.confidence && <span className="text-[10px] text-muted">{d.confidence} confidence</span>}
+        {d.confidence && <span className="text-[11px] text-muted">{d.confidence} confidence</span>}
         <button
           className="rounded p-1 text-muted hover:bg-hover hover:text-ink"
           onClick={() => navigator.clipboard?.writeText(d.query).then(() => setCopied(true))}
@@ -138,9 +138,9 @@ function DetectionCard({ d }: { d: Detection }) {
           {copied ? <Check className="size-3.5 text-ok" /> : <Copy className="size-3.5" />}
         </button>
       </div>
-      <pre className="scroll-thin max-h-72 overflow-auto bg-bg px-3 py-2 font-mono text-[11px] leading-relaxed text-ink-2">{d.query}</pre>
+      <pre className="scroll-thin max-h-72 overflow-auto bg-bg px-3 py-2 font-mono text-xs leading-relaxed text-ink-2">{d.query}</pre>
       {(d.description || d.notes) && (
-        <div className="space-y-0.5 border-t border-line px-3 py-1.5 text-[11px] text-muted">
+        <div className="space-y-0.5 border-t border-line px-3 py-1.5 text-xs text-muted">
           {d.description && <p>{d.description}</p>}
           {d.notes && <p>Tuning: {d.notes}</p>}
         </div>

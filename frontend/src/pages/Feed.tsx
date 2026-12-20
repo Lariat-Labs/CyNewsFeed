@@ -115,8 +115,8 @@ export default function Feed() {
     <HighlightProvider onFilter={(v) => set({ tag: v, item: null })}>
     <div className="flex h-full">
       <section className={cn("flex min-w-0 flex-1 flex-col", selected && "hidden lg:flex")}>
-        <div className="border-b border-line bg-panel">
-        <div className={cn("mx-auto w-full space-y-2.5 px-4 py-3", !selected && "max-w-5xl")}>
+        <div>
+        <div className={cn("mx-auto w-full space-y-2.5 px-4 pb-3 pt-4", !selected && "max-w-5xl")}>
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
@@ -192,7 +192,7 @@ export default function Feed() {
                 <button className="rounded p-1 hover:bg-hover hover:text-ink" aria-label="Keyboard shortcuts">
                   <Keyboard className="size-3.5" />
                 </button>
-                <span className="pointer-events-none absolute right-0 top-full z-20 mt-1 hidden w-max rounded-lg border border-line bg-panel px-3 py-2 text-[11px] text-ink-2 shadow-xl group-hover:block group-focus-within:block">
+                <span className="pointer-events-none absolute right-0 top-full z-20 mt-1 hidden w-max rounded-lg border border-line bg-panel px-3 py-2 text-xs text-ink-2 shadow-xl group-hover:block group-focus-within:block">
                   <Kbd>j</Kbd>/<Kbd>k</Kbd> next/previous · <Kbd>o</Kbd> open original · <Kbd>s</Kbd> star · <Kbd>/</Kbd> search · <Kbd>esc</Kbd> close
                 </span>
               </span>
@@ -202,7 +202,7 @@ export default function Feed() {
         </div>
 
         <div className="scroll-thin flex-1 overflow-y-auto">
-          <div className={cn("mx-auto w-full", !selected && "max-w-5xl lg:border-x lg:border-line")}>
+          <div className={cn("mx-auto w-full space-y-1.5 px-4 pb-6", selected ? "pr-7" : "max-w-5xl")}>
           {items.error ? (
             <div className="p-4">
               <ErrorBox error={items.error} />
@@ -247,7 +247,7 @@ export default function Feed() {
       {/* Detail panel: only present when a story is open. Full screen below lg, side panel above. */}
       {selected && (
         <aside
-          className="animate-panel-in min-w-0 flex-1 bg-panel lg:max-w-[min(48%,820px)] lg:flex-none lg:basis-[min(48%,820px)] lg:border-l lg:border-line lg:shadow-[-12px_0_32px_-16px_rgba(0,0,0,0.5)]"
+          className="animate-panel-in min-w-0 flex-1 bg-panel lg:max-w-[min(48%,820px)] lg:flex-none lg:basis-[min(48%,820px)]"
         >
           <ItemDetail id={selected} onClose={() => set({ item: null })} onTag={(t) => set({ tag: t, item: null })} />
         </aside>
@@ -263,7 +263,7 @@ function FilterToggle({ on, onClick, icon, label }: { on: boolean; onClick: () =
       onClick={onClick}
       className={cn(
         "inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs transition",
-        on ? "border-accent bg-accent/10 text-accent" : "border-line text-ink-2 hover:text-ink",
+        on ? "border-ink bg-ink text-bg" : "border-line text-ink-2 hover:bg-hover hover:text-ink",
       )}
     >
       {icon}
@@ -273,5 +273,5 @@ function FilterToggle({ on, onClick, icon, label }: { on: boolean; onClick: () =
 }
 
 function Kbd({ children }: { children: React.ReactNode }) {
-  return <kbd className="rounded border border-line bg-panel-2 px-1.5 py-0.5 font-mono text-[11px] text-ink-2">{children}</kbd>;
+  return <kbd className="rounded border border-line bg-panel-2 px-1.5 py-0.5 font-mono text-xs text-ink-2">{children}</kbd>;
 }

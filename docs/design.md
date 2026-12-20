@@ -179,6 +179,9 @@ All providers share the same prompt builder + JSON schema and are wrapped in a c
   live validation/preview.
 - **Digests** — daily archive. **Runs** — history + "Refresh now".
 - Dark-first theme, responsive, light/dark toggle.
+- Visual idea: an air-traffic-control strip bay. Stories are strips with a solid severity holder; the open one slides out.
+  Surfaces separate by tone rather than outlines, "selected" is inverted ink, and warm colours are reserved for severity.
+  Type is B612 (self-hosted). Tokens live in `frontend/src/index.css`.
 
 Built by Vite into `frontend/dist`, copied into the Go binary via `embed` (single artifact).
 

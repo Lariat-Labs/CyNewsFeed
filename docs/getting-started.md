@@ -14,7 +14,7 @@ cp .env.example .env        # add ANTHROPIC_API_KEY and SLACK_WEBHOOK_URL (both 
 docker compose up --build
 ```
 
-Open <http://localhost:8080>. The first aggregation runs on startup and then hourly. Use **Refresh now** in the sidebar
+Open <http://localhost:8080>. The first aggregation runs on startup and then hourly. Use **Refresh now** in the top bar
 any time.
 
 The stack runs the app plus **Azurite**, the Azure Storage emulator, so local data persists in a Docker volume.

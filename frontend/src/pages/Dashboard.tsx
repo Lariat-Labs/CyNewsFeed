@@ -15,7 +15,7 @@ export default function Dashboard() {
   const urgent = (s?.bySeverity.critical ?? 0) + (s?.bySeverity.high ?? 0);
 
   return (
-    <div className="mx-auto max-w-6xl p-4 md:p-6">
+    <div className="mx-auto max-w-7xl p-4 md:p-6">
       <PageHeader
         title="Dashboard"
         subtitle="What the threat landscape looked like across your sources"
@@ -39,7 +39,7 @@ export default function Dashboard() {
         </div>
       ) : (
         <div className="space-y-5">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md bg-line md:grid-cols-4 [&>*]:rounded-none">
             <Stat label="Stories" value={s.total.toLocaleString()} hint={`last ${days === 1 ? "24 hours" : `${days} days`}`} />
             <Stat label="Critical + high" value={urgent.toLocaleString()} hint={s.total ? `${Math.round((urgent / s.total) * 100)}% of stories` : undefined} />
             <Stat label="Rule matches" value={s.ruleHits.toLocaleString()} hint={`${alerts.data?.length ?? 0} alerts sent`} />
@@ -161,7 +161,7 @@ function SeverityChart({ stats }: { stats: Stats }) {
         </div>
       ) : (
         <div className="flex gap-2">
-          <div className="relative flex h-56 w-8 flex-col justify-between pb-5 text-right text-[11px] tabular-nums text-muted">
+          <div className="relative flex h-56 w-8 flex-col justify-between pb-5 text-right text-xs tabular-nums text-muted">
             {[...ticks].reverse().map((t) => (
               <span key={t} className="-translate-y-1/2 first:translate-y-0 last:translate-y-1/2">
                 {t}
@@ -192,7 +192,7 @@ function SeverityChart({ stats }: { stats: Stats }) {
                       })}
                     </div>
                   </div>
-                  <div className="h-5 pt-1 text-[11px] text-muted">{i % labelEvery === 0 || i === data.length - 1 ? fmtDay(d.date) : ""}</div>
+                  <div className="h-5 pt-1 text-xs text-muted">{i % labelEvery === 0 || i === data.length - 1 ? fmtDay(d.date) : ""}</div>
                   {hover === i && (
                     <div className="pointer-events-none absolute bottom-full z-10 mb-1 w-40 rounded-lg border border-line bg-panel px-3 py-2 text-xs shadow-xl">
                       <div className="mb-1 font-medium text-ink">{fmtDay(d.date)}</div>
@@ -258,7 +258,7 @@ function AttackAndTrends({ days }: { days: number }) {
   const fw = useQuery({ queryKey: ["frameworks", days], queryFn: () => intelApi.frameworks(days) });
   const tr = useQuery({ queryKey: ["trends", Math.min(days, 30)], queryFn: () => intelApi.trends(Math.min(days, 30)) });
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
+    <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
       <div className="card min-w-0 p-4">
         <div className="mb-1 flex items-baseline justify-between">
           <h2 className="text-sm font-semibold">MITRE ATT&CK techniques</h2>
@@ -278,7 +278,7 @@ function AttackAndTrends({ days }: { days: number }) {
             Events
           </Link>
         </div>
-        {tr.data ? <TrendList trends={tr.data.rising} limit={10} /> : <Spinner />}
+        {tr.data ? <TrendList trends={tr.data.rising} days={Math.min(days, 30)} limit={10} /> : <Spinner />}
       </div>
     </div>
   );

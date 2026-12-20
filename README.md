@@ -51,7 +51,7 @@ cp .env.example .env          # set ANTHROPIC_API_KEY (or AI_PROVIDER=none) and 
 docker compose up --build
 open http://localhost:8080
 ```
-The first aggregation runs on startup, then hourly. Use **Refresh now** in the sidebar at any time.
+The first aggregation runs on startup, then hourly. Use **Refresh now** in the top bar at any time.
 For a fully local LLM: set `AI_PROVIDER=ollama`, then run `docker compose --profile ollama up` and
 `docker compose exec ollama ollama pull llama3.1:8b`.
 
@@ -205,7 +205,7 @@ infra/terraform/         Azure infrastructure
 CyNewsFeed is released as **one versioned bundle** (SemVer). Each [release](https://github.com/Lariat-Labs/CyNewsFeed/releases)
 ships prebuilt `cynews` binaries for Linux, macOS and Windows (amd64/arm64, UI embedded), a multi-arch image
 `ghcr.io/lariat-labs/cynewsfeed:<version>`, and auto-generated notes. Maintainers cut releases from **Actions → Release → Run
-workflow** (patch / minor / major), or by pushing a `vX.Y.Z` tag. `cynews version` and the app sidebar show the running version.
+workflow** (patch / minor / major), or by pushing a `vX.Y.Z` tag. `cynews version` and the app top bar show the running version.
 
 ## Security
 
