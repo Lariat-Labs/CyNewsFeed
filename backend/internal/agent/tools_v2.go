@@ -48,7 +48,7 @@ func (tb *Toolbox) registerAnalysis() {
 	tb.add(Tool{
 		Def: ai.ToolDef{
 			Name:        "trending",
-			Description: "Entities (CVEs, actors, malware, vendors, products, topics, ATT&CK techniques, OWASP LLM categories) mentioned much more in the recent window than in the preceding baseline window. 'new' means not seen in the baseline.",
+			Description: "Entities (CVEs, actors, malware, vendors, products, topics, countries/regions, sectors, recurring names, ATT&CK techniques, OWASP LLM categories) mentioned much more in the recent window than in the preceding baseline window. 'new' means not seen in the baseline.",
 			Properties: map[string]any{
 				"recent_days":   map[string]any{"type": "integer", "description": "default 7"},
 				"baseline_days": map[string]any{"type": "integer", "description": "default 21"},
@@ -68,10 +68,7 @@ func (tb *Toolbox) registerAnalysis() {
 			if err != nil {
 				return nil, "", err
 			}
-			tr := analysis.Trends(items, now, r, b, 2)
-			if len(tr) > 25 {
-				tr = tr[:25]
-			}
+			tr := analysis.Mix(analysis.Trends(items, now, r, b, 2), 40)
 			for i := range tr {
 				tr[i].Daily = nil
 			}

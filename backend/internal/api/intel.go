@@ -32,6 +32,7 @@ func (s *Server) intelRoutes(r chi.Router) {
 	r.Post("/iocs/misp", s.pushMISP)
 	r.Get("/events", s.events)
 	r.Get("/trends", s.trends)
+	r.Get("/trends/stories", s.trendStories)
 	r.Get("/frameworks", s.frameworks)
 	r.Get("/ai/inventory", s.getInventory)
 	r.Put("/ai/inventory", s.putInventory)
@@ -202,11 +203,12 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 500, err.Error())
 		return
 	}
-	evs := analysis.Cluster(filterSince(items, days), 4*24*time.Hour)
+	items = filterSince(items, days)
+	evs := analysis.Cluster(items, 4*24*time.Hour)
 	if evs == nil {
 		evs = []analysis.Event{}
 	}
-	writeJSON(w, 200, map[string]any{"days": days, "events": evs})
+	writeJSON(w, 200, map[string]any{"days": days, "events": evs, "singles": analysis.Singles(items, evs, 4, 100)})
 }
 
 func (s *Server) trends(w http.ResponseWriter, r *http.Request) {
@@ -217,10 +219,8 @@ func (s *Server) trends(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 500, err.Error())
 		return
 	}
-	tr := analysis.Trends(items, time.Now().UTC(), recent, baseline, 2)
-	if len(tr) > 40 {
-		tr = tr[:40]
-	}
+	now := time.Now().UTC()
+	tr := analysis.Mix(analysis.Trends(items, now, recent, baseline, 2), 60)
 	// How much baseline data exists, so the UI can explain early "new" results.
 	var oldest time.Time
 	for _, it := range items {
@@ -228,10 +228,28 @@ func (s *Server) trends(w http.ResponseWriter, r *http.Request) {
 			oldest = it.Published
 		}
 	}
-	if tr == nil {
-		tr = []analysis.Trend{}
+	out := map[string]any{"recentDays": recent, "baselineDays": baseline, "oldest": oldest, "rising": tr}
+	if r.URL.Query().Get("explore") == "true" {
+		out["groups"] = analysis.Explore(items, now, recent, baseline, 40, 3)
 	}
-	writeJSON(w, 200, map[string]any{"recentDays": recent, "baselineDays": baseline, "oldest": oldest, "rising": tr})
+	writeJSON(w, 200, out)
+}
+
+// trendStories lists every recent story behind one trend.
+func (s *Server) trendStories(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query()
+	kind, name := q.Get("kind"), q.Get("name")
+	if kind == "" || name == "" {
+		writeErr(w, 400, "kind and name are required")
+		return
+	}
+	days := clampInt(atoi(q.Get("days"), 7), 1, 30)
+	items, err := s.itemsSince(r.Context(), days)
+	if err != nil {
+		writeErr(w, 500, err.Error())
+		return
+	}
+	writeJSON(w, 200, map[string]any{"days": days, "stories": analysis.Mentioning(items, time.Now().UTC(), days, kind, name)})
 }
 
 func (s *Server) frameworks(w http.ResponseWriter, r *http.Request) {

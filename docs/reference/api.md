@@ -32,8 +32,9 @@ open when `AUTH_MODE=none`.
 | `GET /api/iocs` | Aggregated IOCs: `days`, `type` (`ip`, `domain`, `url`, `hash`, …), `min_severity`, `q` |
 | `GET /api/iocs/export` | `format=stix\|csv\|txt`, same filters, plus `items=id1,id2`, `defang=true` |
 | `POST /api/iocs/misp` | `{days, minSeverity, type, itemIds}` |
-| `GET /api/events?days=` | Multi-source events |
-| `GET /api/trends?days=` | Rising entities |
+| `GET /api/events?days=` | Multi-source events, plus `singles`: stories outside any event |
+| `GET /api/trends?days=&explore=` | Rising entities; `explore=true` adds the top entities of every kind |
+| `GET /api/trends/stories?kind=&name=&days=` | Stories behind one trend |
 | `GET /api/frameworks?days=` | ATT&CK / ATLAS / OWASP coverage |
 | `GET/PUT /api/ai/inventory` | AI package inventory |
 | `GET /api/ai/exposure` | Live OSV check (`refresh=true` to bypass the 15-minute cache) |

@@ -12,11 +12,22 @@ Multi-topic items such as podcast episodes and weekly roundups attach to their s
 bridge unrelated events. Expand an event for its timeline, or click **Brief me on this event** to have the agent
 reconcile what the sources say.
 
+Stories that don't belong to an event are listed under **Also happening**, most urgent first (at most 4 per source).
+Both lists can be searched and filtered by severity, place, sector and topic.
+
 ## Trends
 
 **Rising** compares mentions in the recent window with the preceding baseline (3× as long). Entities not seen in the
 baseline are marked **NEW**. Broad labels (topics, big vendors) are down-weighted, so specific CVEs, actors and malware
-rank first. Right after installation the baseline is empty, so most items show as NEW until a few weeks of data exist.
+rank ahead of them within the ranking, and kinds alternate so CVEs don't crowd out the rest. Right after installation
+there is no baseline, so NEW labels are hidden until enough history exists.
+
+The **Trends** tab lists the most-mentioned topics, names, actors, malware, vendors, products and CVEs, rising or not.
+The **World** tab groups the latest stories by country and sector. Click any entry for every story behind it.
+
+Topics, places, sectors, vendors, well-known actors and malware, and recurring names are matched from story text, so
+they work without AI summaries. Word lists live in `backend/internal/analysis/derive.go`. AI summaries add more actors,
+malware and products. A place means it was mentioned, not necessarily that it was the target.
 
 ## Daily digest
 

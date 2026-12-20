@@ -66,3 +66,58 @@ func TestFrameworks(t *testing.T) {
 		t.Fatalf("coverage %+v", c)
 	}
 }
+
+func TestMentionsWithoutAITags(t *testing.T) {
+	has := func(it model.Item, kind, name string) bool {
+		for _, m := range Mentions(it) {
+			if m.Kind == kind && m.Name == name {
+				return true
+			}
+		}
+		return false
+	}
+	a := model.Item{FeedID: "x", FeedName: "X", Title: "Polish hospitals hit by ransomware", Snippet: "U.S. officials blamed VAPOR PANDA and Storm-1234, which used a tool called NemesIIS. Contact us."}
+	for _, w := range []Mention{{"region", "Poland"}, {"region", "United States"}, {"sector", "Healthcare"}, {"topic", "ransomware"},
+		{"actor", "Vapor Panda"}, {"actor", "Storm-1234"}, {"name", "NemesIIS"}} {
+		if !has(a, w.Kind, w.Name) {
+			t.Errorf("missing %v in %v", w, Mentions(a))
+		}
+	}
+	if has(model.Item{Title: "Contact us today"}, "region", "United States") {
+		t.Error(`"us" matched as the United States`)
+	}
+	if has(model.Item{FeedName: "Microsoft Security Blog", Title: "Microsoft ships a tool"}, "vendor", "Microsoft") {
+		t.Error("publisher counted as a vendor mention")
+	}
+}
+
+func TestExploreSinglesAndMix(t *testing.T) {
+	now := time.Now().UTC()
+	it := func(id, feed, title string, ago time.Duration, cves ...string) model.Item {
+		return model.Item{ID: id, FeedID: feed, FeedName: feed, Title: title, Published: now.Add(-ago), Severity: model.SevMedium, Tags: model.Tags{CVEs: cves}}
+	}
+	items := []model.Item{
+		it("a", "f1", "Ransomware gang hits bank in Japan", time.Hour, "CVE-2026-1"),
+		it("b", "f2", "Japan bank flaw", 2*time.Hour, "CVE-2026-1"),
+		it("c", "f1", "Canadian airline outage", 3*time.Hour),
+		it("d", "f1", "Minor tooling notes", 4*time.Hour),
+		it("old", "f1", "Japan looks back", 9*24*time.Hour),
+	}
+	g := Explore(items, now, 7, 21, 10, 1)
+	jp := g["region"][0]
+	if jp.Name != "Japan" || jp.Recent != 2 || jp.Baseline != 1 || len(jp.Top) != 1 || jp.Top[0].ID != "a" {
+		t.Fatalf("regions %+v", g["region"])
+	}
+	if s := Mentioning(items, now, 7, "region", "japan"); len(s) != 2 {
+		t.Fatalf("mentioning %+v", s)
+	}
+	recent := items[:4]
+	evs := Cluster(recent, 4*24*time.Hour)
+	if s := Singles(recent, evs, 1, 10); len(evs) != 1 || len(s) != 1 || s[0].Items[0].ID != "c" {
+		t.Fatalf("events %+v singles %+v", evs, s)
+	}
+	mixed := Mix([]Trend{{Kind: "cve", Name: "1"}, {Kind: "cve", Name: "2"}, {Kind: "topic", Name: "3"}}, 2)
+	if len(mixed) != 2 || mixed[1].Name != "3" {
+		t.Fatalf("mix %+v", mixed)
+	}
+}

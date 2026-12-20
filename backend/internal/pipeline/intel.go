@@ -150,10 +150,7 @@ func (p *Pipeline) WeeklyBrief(ctx context.Context) (*model.Report, error) {
 		fmt.Fprintf(&b, "- id %s [%s] %s (%s): %s\n", it.ID, it.Severity, it.Title, it.FeedName, truncate(tl, 300))
 	}
 	b.WriteString("\n## Rising topics (vs prior 3 weeks)\n")
-	for i, t := range analysis.Trends(items, now, 7, 21, 3) {
-		if i >= 12 {
-			break
-		}
+	for _, t := range analysis.Mix(analysis.Trends(items, now, 7, 21, 3), 20) {
 		fmt.Fprintf(&b, "- %s %s: %d stories this week vs %d in prior 3 weeks\n", t.Kind, t.Name, t.Recent, t.Baseline)
 	}
 	cov := analysis.Frameworks(week)
